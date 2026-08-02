@@ -1,0 +1,17 @@
+name: workout_source
+description: >-
+  The WorkoutSource contract and its implementations. Interface first,
+  HealthKit second — Strava, Garmin and COROS are additive, not invasive.
+version: 0.1.0
+publish_to: none
+resolution: workspace
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  entry_core: ^0.1.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.25.0
