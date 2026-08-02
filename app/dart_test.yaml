@@ -1,0 +1,8 @@
+# Declared so `--exclude-tags golden` does not warn about an unknown tag.
+#
+# Goldens are platform-specific in Flutter: the same widget tree renders with
+# different text metrics on macOS and Linux. The golden here is generated and
+# checked on macOS, and excluded from the Linux CI job.
+tags:
+  golden:
+    description: Renders a golden image. Platform-specific; run locally.
