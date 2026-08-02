@@ -1,0 +1,92 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  FLUTTER_VERSION: 3.44.8
+
+jobs:
+  test:
+    name: Analyze and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      # One pub get for the whole workspace.
+      - run: flutter pub get
+
+      - name: Analyze
+        run: |
+          for p in packages/entry_core packages/workout_source packages/entry_queue app; do
+            echo "::group::analyze $p"
+            (cd "$p" && dart analyze)
+            echo "::endgroup::"
+          done
+
+      - name: Test domain packages
+        run: |
+          for p in packages/entry_core packages/workout_source packages/entry_queue; do
+            echo "::group::test $p"
+            (cd "$p" && dart test --reporter expanded)
+            echo "::endgroup::"
+          done
+
+      # Goldens are excluded here on purpose. Flutter renders text differently
+      # across platforms and runner images, so a golden committed from a Mac
+      # will not match byte for byte on a Linux runner. Keeping it out of CI is
+      # honest; pretending it passes by regenerating it here would not be. It
+      # is validated locally with `flutter test` before the golden is updated.
+      - name: Test app
+        working-directory: app
+        run: flutter test --exclude-tags golden --reporter expanded
+
+  build-ios:
+    name: Build iOS
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Build
+        working-directory: app
+        run: flutter build ios --release --no-codesign
+
+  build-android:
+    name: Build Android
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - run: flutter pub get
+
+      - name: Build
+        working-directory: app
+        run: flutter build apk --debug
