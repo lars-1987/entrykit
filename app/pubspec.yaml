@@ -1,0 +1,42 @@
+name: entrykit
+description: >-
+  Thin Flutter shell for EntryKit. Riverpod lives here and only here — see
+  ADR-001 and ADR-003.
+publish_to: none
+version: 0.1.0+1
+resolution: workspace
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.0.0
+  entry_core: ^0.1.0
+  workout_source: ^0.1.0
+  entry_queue: ^0.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  # Inter, per the design file. Bundled rather than fetched at runtime — an
+  # offline-first app that needs the network to render its own type would be
+  # making the wrong point. Static weights instanced from the variable font;
+  # SIL Open Font License in assets/fonts/OFL.txt.
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700
