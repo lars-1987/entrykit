@@ -1,0 +1,17 @@
+name: entrykit_workspace
+description: >-
+  Workspace root for EntryKit. Holds no code — it exists so the four packages
+  resolve against one lockfile with a single `dart pub get`.
+publish_to: none
+
+environment:
+  sdk: ^3.6.0
+
+# Native pub workspaces rather than Melos. ADR-003 anticipated "Melos or manual
+# path dependencies"; pub gained first-party workspace support in Dart 3.6,
+# which does the same job with no extra tooling in the loop.
+workspace:
+  - packages/entry_core
+  - packages/workout_source
+  - packages/entry_queue
+  - app

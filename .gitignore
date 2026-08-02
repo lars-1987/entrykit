@@ -1,0 +1,26 @@
+.DS_Store
+.dart_tool/
+build/
+.flutter-plugins-dependencies
+*.iml
+
+# Workspace resolution produces one lockfile at the root; it is committed.
+# Per-package lockfiles should not exist in a pub workspace.
+packages/*/pubspec.lock
+app/pubspec.lock
+
+# iOS
+app/ios/Pods/
+app/ios/.symlinks/
+app/ios/Flutter/Flutter.framework
+app/ios/Flutter/Flutter.podspec
+app/ios/Flutter/ephemeral/
+app/ios/Runner/GeneratedPluginRegistrant.*
+
+# Android
+app/android/.gradle/
+app/android/local.properties
+app/android/app/src/main/java/io/flutter/plugins/
+
+# Golden failure output
+**/failures/
