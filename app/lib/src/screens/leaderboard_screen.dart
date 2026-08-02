@@ -58,7 +58,17 @@ class LeaderboardScreen extends ConsumerWidget {
                 'Standings last updated ${formatRelative(now.subtract(const Duration(minutes: 41)), now)}',
                 style: AppText.metaSmall,
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: 14),
+              // Says what the number is. Without this the challenge title
+              // reads as a weekly total, and an athlete who submits a second,
+              // shorter run reasonably expects it to add up.
+              Row(
+                children: [
+                  const Expanded(child: SectionLabel('Athlete')),
+                  const SectionLabel('Longest run'),
+                ],
+              ),
+              const SizedBox(height: 8),
               for (var i = 0; i < rows.length; i++) ...[
                 if (i > 0) const SizedBox(height: 6),
                 _Row(row: rows[i]),
@@ -67,7 +77,8 @@ class LeaderboardScreen extends ConsumerWidget {
               Text(
                 personalBest(rows, currentAthleteId) == null
                     ? 'You have not entered yet.'
-                    : 'Ranked on distance. Ties go to whoever submitted first.',
+                    : 'Ranked on each athlete’s longest single run, not their '
+                        'weekly total. Ties go to whoever submitted first.',
                 textAlign: TextAlign.center,
                 style: AppText.metaSmall,
               ),

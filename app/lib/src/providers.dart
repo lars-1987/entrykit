@@ -48,6 +48,31 @@ final networkConditionProvider =
     NotifierProvider<DemoNetwork, NetworkCondition>(DemoNetwork.new);
 
 // ---------------------------------------------------------------------------
+// Navigation
+// ---------------------------------------------------------------------------
+
+/// Which tab the shell is showing.
+///
+/// Held here rather than in the shell's own State so that a flow which ends
+/// somewhere else — "View leaderboard" on the submission sheet, two routes
+/// deep — can actually land the athlete on the leaderboard instead of on
+/// whichever tab they happened to leave.
+class SelectedTab extends Notifier<int> {
+  static const int challenge = 0;
+  static const int leaderboard = 1;
+
+  @override
+  int build() {
+    ref.keepAlive();
+    return challenge;
+  }
+
+  void select(int index) => state = index;
+}
+
+final selectedTabProvider = NotifierProvider<SelectedTab, int>(SelectedTab.new);
+
+// ---------------------------------------------------------------------------
 // Clock
 // ---------------------------------------------------------------------------
 

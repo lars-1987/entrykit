@@ -210,13 +210,13 @@ class _SubmitBar extends ConsumerWidget {
 /// The queued case is not an error and is not styled as one. The entry is
 /// durable on the device and will send itself; saying so plainly is the whole
 /// point of having written it to the outbox first.
-class _OutcomeSheet extends StatelessWidget {
+class _OutcomeSheet extends ConsumerWidget {
   const _OutcomeSheet({required this.state});
 
   final SubmissionState state;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final (icon, color, title, message) = switch (state) {
       SubmissionConfirmed(record: final r) when r.payload.requiresReview => (
           Icons.hourglass_top_rounded,
@@ -279,7 +279,15 @@ class _OutcomeSheet extends StatelessWidget {
           Text(message, textAlign: TextAlign.center, style: AppText.rowSubtitle),
           const SizedBox(height: 24),
           FilledButton(
-            onPressed: () => Navigator.of(context).pop(),
+            onPressed: () {
+              // Select the tab before unwinding, so the two pops behind this
+              // sheet land on the leaderboard rather than on whichever tab the
+              // athlete happened to leave.
+              ref
+                  .read(selectedTabProvider.notifier)
+                  .select(SelectedTab.leaderboard);
+              Navigator.of(context).pop();
+            },
             child: const Text('View leaderboard'),
           ),
         ],

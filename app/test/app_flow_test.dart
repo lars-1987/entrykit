@@ -262,17 +262,21 @@ void main() {
         findsOneWidget,
       );
 
+      // "View leaderboard" must actually land on the leaderboard, not on
+      // whichever tab was last open.
       await tester.tap(find.widgetWithText(FilledButton, 'View leaderboard'));
       await settle(tester);
-      await tester.tap(find.text('Leaderboard'));
-      await settle(tester);
 
+      expect(find.byType(ChallengeScreen), findsNothing);
       expect(find.byType(LeaderboardScreen), findsOneWidget);
       expect(find.text('You'), findsOneWidget);
       expect(find.text('21.1 km'), findsOneWidget);
       // Slots between Ash R. and Jodie K., exactly as the design draws it.
       expect(find.text('Marcus T.'), findsOneWidget);
       expect(find.text('Jodie K.'), findsOneWidget);
+      // The metric is named, so the challenge title cannot be read as a
+      // weekly total.
+      expect(find.text('LONGEST RUN'), findsOneWidget);
     });
 
     testWidgets('offline, the entry is queued rather than lost', (tester) async {
@@ -284,9 +288,8 @@ void main() {
 
       await tester.tap(find.widgetWithText(FilledButton, 'View leaderboard'));
       await settle(tester);
-      await tester.tap(find.text('Leaderboard'));
-      await settle(tester);
 
+      expect(find.byType(LeaderboardScreen), findsOneWidget);
       expect(find.textContaining('queued'), findsOneWidget);
       expect(
         find.text('You'),

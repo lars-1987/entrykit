@@ -30,23 +30,17 @@ class _Root extends ConsumerWidget {
   }
 }
 
-class _HomeShell extends ConsumerStatefulWidget {
+class _HomeShell extends ConsumerWidget {
   const _HomeShell();
 
   @override
-  ConsumerState<_HomeShell> createState() => _HomeShellState();
-}
-
-class _HomeShellState extends ConsumerState<_HomeShell> {
-  int _index = 0;
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final queued = ref.watch(queuedEntryCountProvider);
+    final index = ref.watch(selectedTabProvider);
 
     return Scaffold(
       body: IndexedStack(
-        index: _index,
+        index: index,
         children: const [ChallengeScreen(), LeaderboardScreen()],
       ),
       bottomNavigationBar: Container(
@@ -54,8 +48,8 @@ class _HomeShellState extends ConsumerState<_HomeShell> {
           border: Border(top: BorderSide(color: Tokens.border)),
         ),
         child: NavigationBar(
-          selectedIndex: _index,
-          onDestinationSelected: (i) => setState(() => _index = i),
+          selectedIndex: index,
+          onDestinationSelected: ref.read(selectedTabProvider.notifier).select,
           backgroundColor: Tokens.bg,
           surfaceTintColor: Colors.transparent,
           indicatorColor: Tokens.accent.withValues(alpha: 0.16),
